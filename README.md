@@ -1,41 +1,42 @@
 # Jinyu Zhou
 
-[Open the portfolio](https://jz0204.github.io/) · [Download the one-page PDF](https://jz0204.github.io/assets/Jinyu-Zhou-Portfolio.pdf)
+[Arcade](https://jz0204.github.io/?view=arcade) · [Earth](https://jz0204.github.io/?view=earth) · [One-page portfolio](https://jz0204.github.io/assets/Jinyu-Zhou-Portfolio.pdf)
 
-A miniature railway connects Xi’an Bell Tower, the Academic Building at Texas A&M, and a waterfront station. Drag the island to rotate it, or focus it and use the arrow keys. The compass and Home key reset the view. In the enlarged view, use + and − to zoom and drag vertically to move the camera when zoomed in. Escape closes the current view.
+Both views feature the same seven projects. Each has its own URL. The [home page](https://jz0204.github.io/) opens in Arcade.
 
-| Project | Portfolio link | Source |
+- **Arcade** starts with four open-source browser games. Use the handheld’s direction pad or the arrows below it to switch previews. The screen and A open the game. B opens its details. Drag the casing to tilt the device.
+- **Earth** starts with the maps and simulations. Drag the globe to turn it. Select a location to open the associated project. The arrows below the globe visit College Station, New York, San Francisco Bay and Xi’an.
+
+With the 3D view focused, use the arrow keys to change games or turn the globe. Space toggles playback, Enter opens the featured project, and Home resets the view. On Earth, + and − change the zoom. Escape closes an open project.
+
+| Project | Live demo | Source |
 | --- | --- | --- |
-| Shanhe Atlas | [Bell tower](https://jz0204.github.io/#project/shanhe) | [Civilization-style-CN](https://github.com/jz0204/Civilization-style-CN) |
-| Aggieland Campus Simulator | [Copper dome](https://jz0204.github.io/#project/campus) | [am_simulator](https://github.com/jz0204/am_simulator) |
-| Jev STAC Explorer | [Satellite](https://jz0204.github.io/#project/jev) | [jev-stac-explorer](https://github.com/jz0204/jev-stac-explorer) |
-| NYC Subway Simulator | [Station](https://jz0204.github.io/#project/subway) | [NY-metro](https://github.com/jz0204/NY-metro) |
-| Bellworn | [Bellworn](https://jz0204.github.io/#project/bellworn) | [Roguelike-game](https://github.com/jz0204/Roguelike-game) |
-| Echo Below | [沉潮](https://jz0204.github.io/#project/echo) | [fps-game](https://github.com/jz0204/fps-game) |
-| Pinefall | [余烬 · 松溪镇](https://jz0204.github.io/#project/pinefall) | [zombie-world](https://github.com/jz0204/zombie-world) |
+| [NYC Subway Simulator](https://jz0204.github.io/#project/subway) | [Play](https://jz0204.github.io/NY-metro/) | [NY-metro](https://github.com/jz0204/NY-metro) |
+| [Bellworn](https://jz0204.github.io/#project/bellworn) | [Play](https://jz0204.github.io/Roguelike-game/) | [Roguelike-game](https://github.com/jz0204/Roguelike-game) |
+| [Echo Below · 沉潮](https://jz0204.github.io/#project/echo) | [Play in Chinese](https://jz0204.github.io/fps-game/) | [fps-game](https://github.com/jz0204/fps-game) |
+| [Pinefall · 余烬 · 松溪镇](https://jz0204.github.io/#project/pinefall) | [Play in Chinese](https://jz0204.github.io/zombie-world/) | [zombie-world](https://github.com/jz0204/zombie-world) |
+| [Shanhe Atlas](https://jz0204.github.io/?view=earth#project/shanhe) | [Open](https://jz0204.github.io/Civilization-style-CN/) | [Civilization-style-CN](https://github.com/jz0204/Civilization-style-CN) |
+| [Aggieland Campus Simulator](https://jz0204.github.io/?view=earth#project/campus) | [Open](https://jz0204.github.io/am_simulator/) | [am_simulator](https://github.com/jz0204/am_simulator) |
+| [Jev STAC Explorer](https://jz0204.github.io/?view=earth#project/jev) | [Open](https://jz0204.github.io/jev-stac-explorer/) | [jev-stac-explorer](https://github.com/jz0204/jev-stac-explorer) |
 
-## Run locally
+## Local preview
 
-Open `index.html` in a modern browser or serve the repository root.
+Serve the repository root and open [localhost](http://127.0.0.1:3000/).
 
 ```sh
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-The site uses plain HTML, CSS, JavaScript, and WebGL 2. Fonts, art, screenshots, and the PDF are local. The map postcards and four game covers link directly to the demos when JavaScript is off. A still image replaces the 3D scene on devices without WebGL 2. The game code is MIT licensed. See each repository for individual asset credits.
+The site uses HTML, CSS, JavaScript and WebGL 2. It has no build step or third-party runtime requests. GitHub Pages publishes the root of `main` with `.nojekyll`.
 
-The day or night setting is stored locally. The waveform button starts a synthesized melody that changes with the selected postcard. Sound stops when the tab is hidden. With reduced motion enabled, the island starts paused and still responds to manual navigation.
+- `index.html` contains the biography, gallery, demo URLs and source links. `portfolio.js` reads the links from the gallery, handles project dialogs and switches previews.
+- `viewer.js` contains the shared WebGL setup. `handheld.js` builds the console mesh and controls. `globe.js` maps the night lights, clouds and project locations to a sphere.
+- `styles.css` covers both screen layouts and `print.css` produces the A4 version. See [HANDOFF.MD](HANDOFF.MD) for export and verification notes.
 
-## Editing and publishing
+Static images stand in for the 3D views without WebGL. Without JavaScript the gallery links go straight to the demos. Previews start paused if reduced motion or data saving is requested. The sound control plays a synthesized melody only when selected.
 
-- Edit the biography, summaries, and demo links in `index.html`. Each `data-open` key matches a project in `portfolio.js`, which also handles navigation, audio, and the island controls.
-- `island.js` builds the terrain, architecture, and moving models. `viewer.js` handles projection, shadows, lighting, water, and reflections. Keep the poster and rendered scene aligned using the settings in [HANDOFF.MD](HANDOFF.MD).
-- Print a daylight A4 copy after content changes. Check the seven demos and four game repositories in the PDF before replacing `assets/Jinyu-Zhou-Portfolio.pdf`. The social preview is `assets/portfolio.jpg` at 1200 × 630.
-- GitHub Pages publishes the root of `main` with `.nojekyll`. Keep the canonical link, structured profile, PDF footer, and social metadata pointed at `https://jz0204.github.io/`.
+## Sources and credits
 
-## Credits
-
-- The [CIDI-Spatial directory](https://www.cidigis.com/people) supplies the academic background. Project screenshots come from [Jinyu’s GitHub gallery](https://github.com/jz0204/jz0204/tree/HEAD/assets/projects) and the projects linked above.
-- The Xi’an Bell Tower stamp comes from Shanhe Atlas. The campus map was rendered from [Jinyu’s Texas A&M map data](https://github.com/jz0204/cagis-map-design). The six postcard landscapes and the campus and satellite stamp art are AI-generated illustrations.
-- The game covers and detail images use the games’ artwork, trailers, and gameplay captures. The island and both still views are rendered from the geometry in this repository.
-- Newsreader, DM Sans, and IBM Plex Mono are local subsets from [Fontsource](https://fontsource.org/). Their SIL Open Font Licenses are in `assets/fonts/`.
+- Academic background comes from the [CIDI-Spatial directory](https://www.cidigis.com/people). Images and video come from the projects above and [Jinyu’s project gallery](https://github.com/jz0204/jz0204/tree/main/assets/projects). The four game codebases use the MIT license. Each repository lists its asset credits.
+- The globe combines [NASA Earth Observatory’s Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) with the [Blue Marble 2002 surface and cloud composite](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/) by Reto Stöckli and Robert Simmon, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg). Lighting and atmospheric effects are rendered locally. The imagery is historical.
+- The handheld and the two stills are rendered from this repository's geometry and shaders. [DM Sans](https://fontsource.org/fonts/dm-sans) is bundled under the [SIL Open Font License](assets/fonts/dm-sans-LICENSE.txt).

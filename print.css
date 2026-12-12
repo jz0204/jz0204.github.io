@@ -1,88 +1,91 @@
 @page { size: A4; margin: 0; }
 
-:root, :root[data-theme="night"] {
+:root, :root[data-view="earth"] {
   color-scheme: light;
-  --ink: #112e2c;
-  --text: #39443e;
-  --muted: #435754;
-  --rule: #cbd7d1;
-  --accent: #dc4023;
-  --seal-ink: #ffedd5;
-  --paper: #fbfbf6;
-  --sky: #edf6f3;
-  --margin: 12mm;
-  --header: 17mm;
-  --nav-size: 12px;
+  --ink: #11141d;
+  --text: #3a4150;
+  --muted: #4b5362;
+  --rule: #d9dfe9;
+  --paper: #f6f7fa;
+  --accent: #2044e6;
+  --raised: #fff;
+  --margin: 11.5mm;
+  --header: 18mm;
   print-color-adjust: exact;
   -webkit-print-color-adjust: exact;
 }
 *, *::before, *::after { animation: none !important; transition: none !important; }
-html:has(dialog[open]), html:has(.enlarged) { overflow: visible; }
-.skip, .masthead nav, .settings, #scene-update, .hero .actions, .pins, .model-controls, canvas,
-[data-theme="night"] .model::before, .project-info .icon, .place, footer a.text-link, dialog, dialog::backdrop { display: none; }
-.brand svg { width: 46px; }
-[data-theme="night"] .hero, .hero {
-  background: radial-gradient(ellipse at 74% 37%, #d5eeed, transparent 75%), var(--paper);
-}
-.hero-layout { height: 73mm; min-height: 0; padding: 6mm 0 0; }
-.hero-copy { width: 48%; }
-.island, .island.enlarged {
-  position: absolute;
-  inset: 50% -2.4% auto auto;
-  width: 52%;
-  translate: 0 -50%;
-  display: block;
+html:has(dialog[open]) { overflow: visible; }
+.masthead nav, .skip, .sound, .menu, body::before, .scene, .selector, #scene-update,
+.hero .actions, h3 .icon, footer .text-link, dialog, dialog::backdrop { display: none !important; }
+
+.brand svg { width: 39px; }
+.switcher { background: none; gap: 5mm; padding: 0; }
+.switcher a, .switcher a[aria-current] {
+  color: var(--ink);
+  padding: 0;
+  box-shadow: none;
   background: none;
-  overflow: visible;
+  font-size: 13px;
+  gap: 6px;
 }
-.enlarged .model { width: 100%; }
-.model.live picture { visibility: visible; }
-.kicker { font-size: 10px; }
-h1 { font-size: 60px; }
-.intro { font-size: 15.5px; }
-h2 { font-size: 30px; }
-.work { padding-block: 3mm 5mm; }
-.section-heading { margin-bottom: 12px; }
-.section-heading .text-link { font-size: 11.5px; min-height: 28px; }
-.collection { min-height: 0; grid-template-columns: repeat(3, 1fr); gap: 21px; align-items: start; }
-.project { width: 100%; }
-.project .postcard, .project.current .postcard {
-  position: relative;
-  inset: auto;
+.switcher .icon { width: 17px; height: 17px; color: var(--accent); }
+.hero, [data-view="earth"] .hero {
+  min-height: 0;
+  height: 58mm;
+  padding: 0 0 5mm;
+  grid-template-columns: 52% 48%;
+}
+.role { font-size: 12.5px; gap: 6px; }
+h1 { font-size: 56px; margin-block: 2mm 3mm; }
+.intro, [data-view="earth"] .intro { font-size: 16px; max-width: 20em; }
+.showcase, [data-view="earth"] .showcase {
   width: 100%;
-  translate: none;
-  rotate: none;
-  box-shadow: 0 1px 4px #132e283d;
-  aspect-ratio: 1.83;
+  margin: 0;
+  display: flex;
+  align-items: center;
 }
-.landscape { height: 92.8%; }
-.project[data-open="shanhe"] .landscape { content: url(assets/scenes/river-small.webp); }
-.project[data-open="campus"] .landscape { content: url(assets/scenes/campus-small.webp); }
-.project[data-open="jev"] .landscape { content: url(assets/scenes/bay-small.webp); }
-.stamp { mask-size: 5px 100%, 5px 100%, 100% 5px, 100% 5px; padding: 2%; }
-.project .project-info { border: none; padding: 13px 0 0; }
-.project h3 { font-size: 21px; }
-.project p { margin-top: 5px; line-height: 1.4; font-size: 12.5px; }
-.games, [data-theme="night"] .games { background: #102e2c; padding-block: 4.5mm 3mm; }
-.license { font-size: 11px; }
-.game-grid { gap: 21px; }
-.cover { perspective: none; }
-.game .case { transform: none; box-shadow: none; aspect-ratio: .90; }
-.game p { display: none; }
-.game-links { gap: 10px; margin-top: 6px; }
-.game-links a { min-height: 24px; font-size: 11px; gap: 4px; }
-.game-links .icon { width: 12px; height: 12px; }
-.about { padding-block: 5mm 4mm; grid-template-columns: 33% 59%; }
-.bio .lead + p { display: none; }
-.bio p { font-size: 12.5px; line-height: 1.4; margin-top: 8px; }
-.bio .lead { font-size: 14.5px; line-height: 1.38; margin-top: 10px; }
-.bio .actions { gap: 20px; margin-top: 12px; }
-.bio .actions a { gap: 7px; min-height: 33px; }
-.button { padding-inline: 14px; }
-.icon, .text-link .icon { width: 14px; height: 14px; }
-.locator { width: 23px; min-height: 0; }
-.locator svg { width: 22px; }
-.locator .label { padding: 3px 6px; font-size: 10px; }
-.memento figcaption { margin-top: 10px; font-size: 9px; letter-spacing: .03em; }
-footer { font-size: 11px; padding-block: 11px 0; }
-.print-url { display: block; }
+.stage { width: 100%; aspect-ratio: 1.6; }
+.stage::before, .stage::after {
+  content: "";
+  position: absolute;
+  width: 64mm;
+  height: 64mm;
+  bottom: -1mm;
+  left: 0;
+  background: url(assets/console.webp) center / contain no-repeat;
+}
+.stage::before {
+  left: 30mm;
+  bottom: 0;
+  z-index: -1;
+  width: 60mm;
+  height: 60mm;
+  background-image: url(assets/globe.webp);
+}
+#work, [data-view="earth"] #work { background: white; }
+#work section, .about { padding-block: 7mm; }
+h2 { font-size: 26px; }
+.section-heading { margin-bottom: 4mm; }
+.license, .section-heading .text-link, .location { font-size: 12px; padding: 0; gap: 6px; }
+.game-grid, .map-grid { gap: 4.5mm; }
+.game-grid { grid-template-columns: repeat(4,1fr); }
+.map-grid { grid-template-columns: repeat(3,1fr); }
+.map-grid article { display: flex; }
+.map-grid .project { display: block; }
+.image { border-radius: 7px; width: 100%; }
+h3, .map-grid h3 { font-size: 14.5px; margin-top: 3mm; line-height: 1.16; }
+.map-grid h3 { font-size: 16px; }
+article p, .map-grid p { font-size: 12.5px; line-height: 1.37; margin: 1.4mm 0 2.5mm; }
+.game-links { font-size: 11.5px; gap: 3mm; white-space: nowrap; }
+.game .game-links a:first-child .icon { display: none; }
+.game-links a, .bio .actions a { gap: 4px; padding: 0; }
+.game-links .icon, .bio .icon { width: 12px; height: 12px; }
+.about { grid-template-columns: 27% 1fr; gap: 3mm; }
+.location { margin-top: 2mm; }
+.bio p:first-child { font-size: 14.5px; line-height: 1.42; }
+.bio p:nth-child(2) { display: none; }
+.bio p+p, .bio .actions { margin-top: 2.4mm; font-size: 12.5px; }
+.bio .actions { gap: 7mm; }
+footer { font-size: 12px; padding: 4.5mm 0 0; }
+.print-url { display: block !important; color: var(--accent); font-weight: 680; }

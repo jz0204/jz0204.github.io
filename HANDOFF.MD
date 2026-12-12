@@ -1,14 +1,19 @@
 # Publishing the portfolio
 
-## Island
+## Switching views
 
-- The poster is visible until WebGL has drawn its first frame. To re-render the WebP stills, draw the model on a transparent 1440 × 1152 canvas with `await islandRenderer(canvas, buildIsland())`. Call the returned renderer with `islandCamera(.132, .512)`, frame `[16.6, 13.28, 1.92]`, night value 0 or 1, elapsed time 0, and the final argument `true` to build the reflection. Save the result immediately after drawing. Keep the matching camera and frame in `portfolio.js`.
-- Waiting for link status after each shader blocked the first view. Link the programs together and let the browser show the poster during compilation. The static reflection only needs a refresh after camera, size, or lighting changes. Check that a paused, offscreen, or obscured island stops drawing.
-- The railway follows an ellipse. Equal changes in angle bunch the cars together on the bends. Use distance along the track for spacing. Check the lamp clearance on each side and inspect the campus staircase from the side after changing the terrain.
-- The viewer needs a reserved space in the phone layout when it expands. Removing its in-flow height moves the page underneath it. Test the compass, zoom, a landmark, and Escape on both a short laptop screen and a narrow phone.
+The root defaults to Arcade. Keep `?view=arcade` and `?view=earth` shareable with any `#project/<key>` fragment. The Play or Open and Source anchors in each article supply the dialog URLs. Keep the existing demo links on the anchors themselves for visitors without JavaScript. The two Vercel game domains returned proxy certificates on the test network, so the gallery and PDF use GitHub Pages addresses.
 
-## Links and exports
+## 3D and playback
 
-The project cards supply the demo URLs for the dialogs. Use the same key on the card, any landmark, and its entry in `places`. Leave Play and Source as normal anchors. The two Vercel game domains returned proxy certificates on the test network, so the gallery and PDF use the verified GitHub Pages addresses.
+- Reading only the first IntersectionObserver entry left a visible preview stuck on its poster. A quick resize reported both exit and re-entry together. Use the last entry, then check the tab, dialog and pause state. Check that background tabs and offscreen scenes stop drawing, and that manually paused scenes stay paused when they reappear.
+- The 552-unit screen plane extends past the canvas when tilted. Clip the transformed plane inside the chassis. A background extending beyond the text column also caused sideways scrolling at 390 px. Check both views at 320, 390, 768 and 1280 px, including the longest project name.
+- Each game has a silent H.264 clip and matching WebP first frame in `assets/previews`. Keep the video on its own projected HTML plane. Uploading movie frames to WebGL would redraw the whole device during playback. With reduced motion, selecting another project should change the poster without fetching the clip.
+- Render each still on a transparent 1320 × 1320 square after the first successful draw. For Arcade use `rotation(consolePose.pitch, consolePose.yaw, consolePose.roll)`, no pressed button, and the subway poster on the projected screen. For Earth use `globeView(globeHome)` and `globeRadius` without the HTML pins. A screenshot taken before texture decoding or shader compilation finishes can be entirely transparent. Inspect the exported WebPs before replacing them.
+- Earth’s locations and texture coordinates use the same longitude and latitude convention. Check the United States and Xi’an after changing projection code. Selecting Xi’an from North America should cross the Pacific. San Francisco Bay is the example query in the global image explorer.
 
-Print the page in daylight at A4 size with background graphics and no browser headers. Check that the footer stays on page one. Chrome can embed the full WebP images losslessly and produce a 12 MB PDF. Compress the images before publishing, then use `pdfinfo -url` to check all seven demos and the four game repositories. The PDF must contain live URLs even when printed from a local preview.
+## PDF and share image
+
+Print the root view in A4 with backgrounds and no browser header or footer. A virtual-time export with looping video stalled. Exporting with reduced motion and WebGL disabled worked. Chrome embeds the original images losslessly, producing a 9 MB file. Downsampling color images to 195 dpi with JPEG compression produced a single page under 400 KB. Check page count and the two view URLs, seven demos and seven source links with `pdfinfo -url`. Local preview addresses must never appear in the PDF. Check the two Play in Chinese links for wrapping.
+
+The social image at `assets/portfolio.jpg` is a 1200 × 630 composition of the two stills, the JZ mark and the name in DM Sans. Keep the canonical URL, social metadata and printed footer pointed at `https://jz0204.github.io/`.
