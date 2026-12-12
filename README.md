@@ -1,37 +1,41 @@
 # Jinyu Zhou
 
-An illustrated personal portfolio for Jinyu Zhou, a PhD student at Texas A&M University. Three illustrated landscapes lead into selected projects. The [browser games](https://jz0204.github.io/#games) section links to four playable games and their MIT-licensed source code.
+[Open the portfolio](https://jz0204.github.io/) · [Download the one-page PDF](https://jz0204.github.io/assets/Jinyu-Zhou-Portfolio.pdf)
 
-| Landscape | Project | Detail link |
+A miniature railway connects Xi’an Bell Tower, the Academic Building at Texas A&M, and a waterfront station. Drag the island to rotate it, or focus it and use the arrow keys. The compass and Home key reset the view. In the enlarged view, use + and − to zoom and drag vertically to move the camera when zoomed in. Escape closes the current view.
+
+| Project | Portfolio link | Source |
 | --- | --- | --- |
-| Li River | [Shanhe Atlas](https://github.com/jz0204/Civilization-style-CN) | [#project/shanhe](https://jz0204.github.io/#project/shanhe) |
-| College Station | [Aggieland Campus Simulator](https://github.com/jz0204/am_simulator) | [#project/campus](https://jz0204.github.io/#project/campus) |
-| San Francisco Bay | [Jev STAC Explorer](https://github.com/jz0204/jev-stac-explorer) | [#project/jev](https://jz0204.github.io/#project/jev) |
+| Shanhe Atlas | [Bell tower](https://jz0204.github.io/#project/shanhe) | [Civilization-style-CN](https://github.com/jz0204/Civilization-style-CN) |
+| Aggieland Campus Simulator | [Copper dome](https://jz0204.github.io/#project/campus) | [am_simulator](https://github.com/jz0204/am_simulator) |
+| Jev STAC Explorer | [Satellite](https://jz0204.github.io/#project/jev) | [jev-stac-explorer](https://github.com/jz0204/jev-stac-explorer) |
+| NYC Subway Simulator | [Station](https://jz0204.github.io/#project/subway) | [NY-metro](https://github.com/jz0204/NY-metro) |
+| Bellworn | [Bellworn](https://jz0204.github.io/#project/bellworn) | [Roguelike-game](https://github.com/jz0204/Roguelike-game) |
+| Echo Below | [沉潮](https://jz0204.github.io/#project/echo) | [fps-game](https://github.com/jz0204/fps-game) |
+| Pinefall | [余烬 · 松溪镇](https://jz0204.github.io/#project/pinefall) | [zombie-world](https://github.com/jz0204/zombie-world) |
 
 ## Run locally
 
-Open `index.html` in a modern browser, or run this command from the repository root.
+Open `index.html` in a modern browser or serve the repository root.
 
 ```sh
 python3 -m http.server 3000 --bind 127.0.0.1
 ```
 
-The site uses plain HTML, CSS, and JavaScript. Fonts, art, project screenshots, and the PDF are local. Demos, source repositories, and profiles require a connection.
+The site uses plain HTML, CSS, JavaScript, and WebGL 2. Fonts, art, screenshots, and the PDF are local. The map postcards and four game covers link directly to the demos when JavaScript is off. A still image replaces the 3D scene on devices without WebGL 2. The game code is MIT licensed. See each repository for individual asset credits.
 
-Visitors can swipe the landscape, use the round buttons, or press the left and right arrow keys while focused on the landscape controls. Each caption and stamp opens the matching project. The map pin opens the campus simulator details. With JavaScript disabled the stamps and pin link straight to the demos.
-
-Day and night settings are saved in the visitor’s browser when local storage is available. The waveform button starts an original, locally synthesized melody. Sound stops when the document is hidden. Reduced motion preferences disable the transitions.
+The day or night setting is stored locally. The waveform button starts a synthesized melody that changes with the selected postcard. Sound stops when the tab is hidden. With reduced motion enabled, the island starts paused and still responds to manual navigation.
 
 ## Editing and publishing
 
-- Update the biography, short titles, summaries, and demo links in `index.html`. A stamp’s `data-open` value identifies its entry in `places` in `portfolio.js`. Stamp order controls scene order.
-- In `assets/scenes/`, each landscape has a daytime and moonlit version at two widths. Keep the 12∶5 aspect ratio and use matching camera positions. Each `sky` pair in `portfolio.js` is the fractional position of the sun or moon measured from the top left.
-- After content changes, save a new A4 PDF with background graphics enabled and browser headers and footers turned off. Check the seven project links and the four game repositories. Replace `assets/Jinyu-Zhou-Portfolio.pdf` to update the footer download. The print layout uses the daylight river scene on a single sheet.
-- For GitHub Pages, select the branch containing these files and the root directory in **Settings → Pages**. Keep `.nojekyll` at the root. The canonical URL, social preview, and structured profile in `index.html` assume `https://jz0204.github.io/`.
+- Edit the biography, summaries, and demo links in `index.html`. Each `data-open` key matches a project in `portfolio.js`, which also handles navigation, audio, and the island controls.
+- `island.js` builds the terrain, architecture, and moving models. `viewer.js` handles projection, shadows, lighting, water, and reflections. Keep the poster and rendered scene aligned using the settings in [HANDOFF.MD](HANDOFF.MD).
+- Print a daylight A4 copy after content changes. Check the seven demos and four game repositories in the PDF before replacing `assets/Jinyu-Zhou-Portfolio.pdf`. The social preview is `assets/portfolio.jpg` at 1200 × 630.
+- GitHub Pages publishes the root of `main` with `.nojekyll`. Keep the canonical link, structured profile, PDF footer, and social metadata pointed at `https://jz0204.github.io/`.
 
 ## Credits
 
-- The [CIDI-Spatial directory](https://www.cidigis.com/people) supplies the academic background. Project screenshots are from [Jinyu’s GitHub gallery](https://github.com/jz0204/jz0204/tree/HEAD/assets/projects).
-- The Xi’an Bell Tower illustration comes from Shanhe Atlas. The campus map was rendered from [Jinyu’s Texas A&M map data](https://github.com/jz0204/cagis-map-design).
-- The six landscapes and the campus and satellite stamp art are AI-generated illustrations. Each project detail shows a screenshot of the working project. The game covers come from the NYC Subway Simulator and Pinefall trailers, the Echo Below cover and the Bellworn title screen.
-- Newsreader, DM Sans, and IBM Plex Mono are local subsets from [Fontsource](https://fontsource.org/). Their SIL Open Font Licenses are included in `assets/fonts/`.
+- The [CIDI-Spatial directory](https://www.cidigis.com/people) supplies the academic background. Project screenshots come from [Jinyu’s GitHub gallery](https://github.com/jz0204/jz0204/tree/HEAD/assets/projects) and the projects linked above.
+- The Xi’an Bell Tower stamp comes from Shanhe Atlas. The campus map was rendered from [Jinyu’s Texas A&M map data](https://github.com/jz0204/cagis-map-design). The six postcard landscapes and the campus and satellite stamp art are AI-generated illustrations.
+- The game covers and detail images use the games’ artwork, trailers, and gameplay captures. The island and both still views are rendered from the geometry in this repository.
+- Newsreader, DM Sans, and IBM Plex Mono are local subsets from [Fontsource](https://fontsource.org/). Their SIL Open Font Licenses are in `assets/fonts/`.
