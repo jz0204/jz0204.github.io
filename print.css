@@ -20,31 +20,38 @@
 }
 *, *::before, *::after { animation: none !important; transition: none !important; }
 html:has(dialog[open]) { overflow: visible; }
-.skip, .scene-bar, .settings, .masthead nav a:not(.github), #scene-update,
+.skip, .scene-bar, .settings, .masthead nav, #scene-update,
 .hero .actions, .hero::before, .hero::after, footer a.text-link, .panorama img:not(#panorama),
 dialog, dialog::backdrop { display: none; }
 .brand svg { width: 48px; }
-.masthead .github { gap: 0; }
-.github::after { content: " / jz0204"; white-space: pre; }
-.github svg { display: none; }
-.hero { height: 106mm; min-height: 0; padding: 21mm 0 0; align-content: start; }
+.hero { height: 87mm; min-height: 0; padding: 17mm 0 0; align-content: start; }
 #panorama { content: url(assets/scenes/river.webp); }
 .hero[data-place] .panorama .flock { display: block; left: 53%; top: 10%; }
 .kicker { font-size: 8.5px; letter-spacing: .055em; }
-h1 { font-size: 74px; }
+h1 { font-size: 64px; }
 .intro { font-size: 14.5px; }
-h2 { font-size: 36px; }
-.work { padding-block: 8mm; }
-.section-heading { margin-bottom: 16px; gap: 17px; }
+h2 { font-size: 30px; }
+.work { padding-block: 5mm; }
+.section-heading { margin-bottom: 12px; gap: 17px; }
 .section-heading .text-link { font-size: 11.5px; min-height: 28px; }
 .collection { gap: 26px; }
-.stamp { --inset: 8px; --tooth: 8px; margin-bottom: 18px; filter: none; background: #e2dacc; box-shadow: 0 1px 5px #38280726; }
+.stamp { --inset: 8px; --tooth: 8px; margin-bottom: 13px; filter: none; background: #e2dacc; box-shadow: 0 1px 5px #38280726; }
 .print::after { inset: 11px; }
 .plate { left: 11px; bottom: 11px; padding: 2px 6px; gap: 5px; font-size: 8px; }
 .plate span { font-size: 14px; }
 .project h3 { font-size: 20px; }
 .project p { margin-top: 5px; line-height: 1.4; font-size: 12.5px; }
-.about { padding-block: 8mm; grid-template-columns: 42% 49%; }
+.games { padding-bottom: 5mm; }
+.license { font-size: 11px; }
+.game-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.game h3 { margin-top: 9px; font-size: 16px; }
+.game p, .game h3 span { display: none; }
+.game-links { gap: 12px; }
+.game-links a { min-height: 22px; font-size: 11px; }
+.game-links a:first-child { background: none; color: var(--ink); padding: 0; }
+.game-links svg { display: none; }
+.about { padding-block: 4mm 3mm; grid-template-columns: 35% 57%; }
+.bio .lead + p { display: none; }
 .bio p { font-size: 12px; line-height: 1.4; margin-top: 8px; }
 .bio .lead { font-size: 14.5px; line-height: 1.38; margin-top: 10px; }
 .bio .actions { gap: 20px; margin-top: 12px; }
@@ -55,5 +62,5 @@ h2 { font-size: 36px; }
 .locator svg { width: 22px; }
 .locator .label { padding: 3px 6px; font-size: 10px; }
 .memento figcaption { margin-top: 10px; font-size: 9px; letter-spacing: .03em; }
-footer { font-size: 11px; padding-block: 16px 0; }
-footer::after { content: "College Station, Texas"; }
+footer { font-size: 11px; padding-block: 11px 0; }
+.print-url { display: block; }

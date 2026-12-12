@@ -359,7 +359,7 @@ h2 { font-size: clamp(46px, 4.05vw, 72px); letter-spacing: -.05em; line-height: 
   padding: 4px 10px 3px 7px;
 }
 .plate span { font: 440 22px/1 var(--serif); letter-spacing: -.045em; padding-top: 3px; }
-.project h3 {
+.project h3, .game h3 {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -369,10 +369,25 @@ h2 { font-size: clamp(46px, 4.05vw, 72px); letter-spacing: -.05em; line-height: 
   transition: color .25s;
 }
 .project h3 .icon { width: .77em; height: .77em; margin-top: -.21em; transition: transform .3s; }
-.project p { margin-top: 7px; color: var(--muted); text-wrap: pretty; font-size: clamp(15px, 1.14vw, 19px); line-height: 1.55; letter-spacing: -.012em; }
+.project p, .game p { margin-top: 7px; color: var(--muted); text-wrap: pretty; font-size: clamp(15px, 1.14vw, 19px); line-height: 1.55; letter-spacing: -.012em; }
 .project:is(:hover, :focus-visible) .stamp { transform: translateY(-6px) rotate(0) scale(1.025); filter: drop-shadow(0 2px 2px #35270c32) drop-shadow(0 12px 14px #3828072a); }
 .project:is(:hover, :focus-visible) h3 { color: var(--hover); }
 .project:is(:hover, :focus-visible) .icon { transform: translate(2px, -2px); }
+
+.games { padding-bottom: clamp(54px, 7vw, 130px); scroll-margin-top: 3rem; }
+.license { order: 1; font: 500 .875rem var(--mono); color: var(--muted); }
+.game-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: min(3.5vw, 62px); }
+.game { display: flex; flex-direction: column; }
+.cover { display: block; overflow: hidden; background: var(--shade); }
+.cover img { width: 100%; height: auto; transition: transform .4s ease; }
+.cover:is(:hover, :focus-visible) img { transform: scale(1.03); }
+.game h3 { margin-top: 22px; justify-content: start; gap: .5em; align-items: baseline; }
+.game h3 span { font: 400 .6em var(--sans); color: var(--muted); }
+.game p { font-size: clamp(1rem, 1.14vw, 19px); margin-bottom: 12px; }
+.game-links { display: flex; gap: 24px; margin-top: auto; }
+.game-links a { gap: 7px; }
+.game-links a:first-child { padding-inline: 23px; background: var(--ink); color: var(--paper); border-radius: 30px; }
+.game-links a:first-child:hover { background: var(--hover); }
 
 /* The campus map centers on the Academic Building. */
 .about {
@@ -451,6 +466,7 @@ footer {
   border-top: 1px solid var(--rule);
 }
 footer p { margin-right: auto; }
+.print-url { display: none; }
 footer .text-link { font-size: inherit; gap: 8px; }
 .download:hover .icon { transform: translateY(2px); }
 
@@ -492,7 +508,7 @@ dialog[open] { animation: enter .32s cubic-bezier(.24,.75,.28,1) both; }
 }
 @media screen and (min-width: 1650px) {
   .hero[data-place] .flock { left: 54.5%; width: 9.8%; }
-  .work, .about, footer { max-width: 1480px; }
+  .work, .games, .about, footer { max-width: 1480px; }
 }
 @media screen and (min-width: 1850px) {
   .hero { min-height: clamp(51vw, 100svh, 56.25vw); }
@@ -582,7 +598,10 @@ dialog[open] { animation: enter .32s cubic-bezier(.24,.75,.28,1) both; }
   .section-heading::after { display: none; }
   .section-heading .text-link { margin-top: 32px; justify-self: center; border-bottom: 1px solid var(--rule); }
   .collection { grid-template-columns: 1fr; gap: 40px; }
-  .work, .about { max-width: 500px; }
+  .work, .games, .about { max-width: 500px; }
+  .games .section-heading { display: block; margin-bottom: 24px; }
+  .game-grid { grid-template-columns: 1fr; gap: 40px; }
+  .game h3 { font-size: clamp(28px, 6vw, 33px); margin-top: 18px; }
   h2 { font-size: clamp(38px, 9vw, 50px); }
   .work h2 { margin-bottom: 30px; }
   .stamp { --inset: clamp(11px, 3.3vw, 16px); --tooth: 12px; margin-bottom: 23px; }
@@ -609,6 +628,7 @@ dialog[open] { animation: enter .32s cubic-bezier(.24,.75,.28,1) both; }
   #project-story { font-size: 16px; margin-top: 17px; }
 }
 @media screen and (max-width: 510px) {
+  .masthead nav .github { display: none; }
   .masthead { font-size: 14px; }
   .masthead nav { gap: clamp(13px, 4.1vw, 21px); }
   .masthead nav a { gap: 3px; }
