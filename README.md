@@ -1,6 +1,6 @@
-# Jinyu Zhou
+# jz0204
 
-[Arcade](https://jz0204.github.io/?view=arcade) · [Earth](https://jz0204.github.io/?view=earth) · [One-page portfolio](https://jz0204.github.io/assets/Jinyu-Zhou-Portfolio.pdf)
+[Arcade](https://jz0204.github.io/?view=arcade) · [Earth](https://jz0204.github.io/?view=earth) · [One-page portfolio](https://jz0204.github.io/assets/portfolio.pdf)
 
 Both views feature the same seven projects. Each has its own URL. The [home page](https://jz0204.github.io/) opens in Arcade.
 
@@ -37,6 +37,6 @@ Static images stand in for the 3D views without WebGL. Without JavaScript the ga
 
 ## Sources and credits
 
-- Academic background comes from the [CIDI-Spatial directory](https://www.cidigis.com/people). Images and video come from the projects above and [Jinyu’s project gallery](https://github.com/jz0204/jz0204/tree/main/assets/projects). The four game codebases use the MIT license. Each repository lists its asset credits.
+- Images and video come from the projects above and [the project gallery](https://github.com/jz0204/jz0204/tree/main/assets/projects). The four game codebases use the MIT license. Each repository lists its asset credits.
 - The globe combines [NASA Earth Observatory’s Black Marble 2016](https://science.nasa.gov/earth/earth-observatory/earth-at-night/maps/) with the [Blue Marble 2002 surface and cloud composite](https://science.nasa.gov/earth/earth-observatory/the-blue-marble-true-color-global-imagery-at-1km-resolution/) by Reto Stöckli and Robert Simmon, [via Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Land_ocean_ice_cloud_hires.jpg). Lighting and atmospheric effects are rendered locally. The imagery is historical.
 - The handheld and the two stills are rendered from this repository's geometry and shaders. [DM Sans](https://fontsource.org/fonts/dm-sans) is bundled under the [SIL Open Font License](assets/fonts/dm-sans-LICENSE.txt).

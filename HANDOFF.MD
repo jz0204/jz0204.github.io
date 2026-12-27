@@ -16,4 +16,4 @@ The root defaults to Arcade. Keep `?view=arcade` and `?view=earth` shareable wit
 
 Print the root view in A4 with backgrounds and no browser header or footer. A virtual-time export with looping video stalled. Exporting with reduced motion and WebGL disabled worked. Chrome embeds the original images losslessly, producing a 9 MB file. Downsampling color images to 195 dpi with JPEG compression produced a single page under 400 KB. Check page count and the two view URLs, seven demos and seven source links with `pdfinfo -url`. Local preview addresses must never appear in the PDF. Check the two Play in Chinese links for wrapping.
 
-The social image at `assets/portfolio.jpg` is a 1200 × 630 composition of the two stills, the JZ mark and the name in DM Sans. Keep the canonical URL, social metadata and printed footer pointed at `https://jz0204.github.io/`.
+The social image at `assets/portfolio.jpg` is a 1200 × 630 capture of the Arcade home page. Keep the canonical URL, social metadata and printed footer pointed at `https://jz0204.github.io/`.

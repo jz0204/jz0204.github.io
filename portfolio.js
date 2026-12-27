@@ -20,7 +20,7 @@ const places = {
     category: '3D simulation · Texas',
     screenshot: 'assets/projects/campus.webp',
     alt: 'The simulator’s character creator and a 3D rendering of Academic Plaza.',
-    story: 'I used elevation surveys, aerial imagery, and building footprints to make a walkable Texas A&M campus. Start at Academic Plaza, scoot to the Century Tree, or fly over campus. You can even challenge a friend to a race to class.',
+    story: 'I used elevation surveys, aerial imagery, and building footprints to make a walkable campus in College Station. Start at Academic Plaza, scoot to the Century Tree, or fly over campus. You can even challenge a friend to a race to class.',
     action: 'Play simulator'
   },
   jev: {
@@ -79,7 +79,7 @@ let featured = projects[0];
 
 if (night) {
   $('#work').prepend($('#projects'));
-  $('.intro').textContent = 'I build interactive maps and 3D simulations, from New York’s subway to the Texas A&M campus.';
+  $('.intro').textContent = 'I build interactive maps and 3D simulations, from New York’s subway to a campus in College Station.';
   $('meta[name="theme-color"]').content = '#050914';
 }
 $('[data-mode="' + root.dataset.view + '"]').setAttribute('aria-current','page');
